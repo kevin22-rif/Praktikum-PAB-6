@@ -25,7 +25,6 @@ const CategoryButton = (props) => {
 };
 
 const camelToFlat = (camel) => {
-  // ✅ Tambahkan pengecekan untuk mencegah error
   if (!camel || typeof camel !== 'string') {
     return '';
   }

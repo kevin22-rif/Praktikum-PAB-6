@@ -6,7 +6,6 @@ import { format } from "date-fns";
 import { id } from "date-fns/locale";
 
 const NewsItem = ({ item }) => {
-  // Pastikan data aman
   const safeDescription =
     item.description?.replace(/<[^>]*>?/gm, "") || "Tidak ada deskripsi.";
 
@@ -24,7 +23,6 @@ const NewsItem = ({ item }) => {
   return (
     <Link href={{ pathname: "/news-detail", params: newsItem }} asChild>
       <TouchableOpacity activeOpacity={0.5}>
-        {/* NOTE: removed flex={1} from the root Box to avoid items filling entire screen */}
         <Box
           p="$4"
           borderBottomColor="$coolGray300"
@@ -32,7 +30,6 @@ const NewsItem = ({ item }) => {
           flexDirection="row"
           alignItems="center"
         >
-          {/* BAGIAN GAMBAR: berikan ukuran tetap agar tidak mengambil seluruh tinggi */}
           <Box width="$24" height="$24" mr="$4" justifyContent="center" alignItems="center">
             <Image
               source={{ uri: newsItem.image }}
@@ -44,8 +41,6 @@ const NewsItem = ({ item }) => {
               borderRadius="$md"
             />
           </Box>
-
-          {/* BAGIAN TEKS: biarkan mengambil sisa ruang */}
           <Box flex={1}>
             <Text fontSize="$sm" color="$coolGray500" mb="$1">
               {newsItem.date

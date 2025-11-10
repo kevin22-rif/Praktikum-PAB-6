@@ -14,7 +14,7 @@ const Home = () => {
   const fetchNews = async () => {
     try {
       const response = await fetch("https://www.cnnindonesia.com/rss");
-      const textData = await response.text(); // ✅ ambil XML mentah
+      const textData = await response.text(); 
       const parser = new XMLParser({ 
         ignoreAttributes: false,
         attributeNamePrefix: "@_",
@@ -24,13 +24,11 @@ const Home = () => {
       const items = json?.rss?.channel?.item || [];
 
       const parsedNews = items.map((item) => {
-        // 🔍 ambil gambar dari <media:content> jika ada
         let thumbnail =
           item["media:content"]?.["@_url"] ||
           item["media:thumbnail"]?.["@_url"] ||
           null;
 
-        // 🧠 jika tidak ada, cari <img src="..."> di dalam description
         if (!thumbnail && item.description) {
           const match = item.description.match(/<img.*?src="(.*?)"/);
           if (match && match[1]) {
@@ -38,12 +36,10 @@ const Home = () => {
           }
         }
 
-        // 🖼️ fallback placeholder
         if (!thumbnail) {
           thumbnail = "https://via.placeholder.com/640x360.png?text=No+Image";
         }
 
-        // 🧹 hapus tag HTML dari deskripsi
         const cleanDescription = item.description
           ? item.description.replace(/<[^>]*>?/gm, "")
           : "";
@@ -77,7 +73,7 @@ const Home = () => {
 
   return (
     <>
-      <Header title={"News"} /> {/* <<< PERUBAHAN HANYA DISINI */}
+      <Header title={"News"} /> 
       <Box py={"$4"} bg={"$red700"}>
         <Heading ml={"$4"} lineHeight={"$lg"} mb={"$4"} color="$white">
           CNN Indonesia Berita Terbaru, Terkini Indonesia dan Dunia
